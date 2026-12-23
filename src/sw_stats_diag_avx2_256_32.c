@@ -8,6 +8,7 @@
 #include "config.h"
 
 #include <stdlib.h>
+#include <string.h>
 
 #include <immintrin.h>
 
@@ -577,12 +578,12 @@ parasail_result_t* FNAME(
 
     /* alignment ending position */
     {
-        int32_t *t = (int32_t*)&vMaxH;
-        int32_t *m = (int32_t*)&vMaxM;
-        int32_t *s = (int32_t*)&vMaxS;
-        int32_t *l = (int32_t*)&vMaxL;
-        int32_t *i = (int32_t*)&vEndI;
-        int32_t *j = (int32_t*)&vEndJ;
+        int32_t t_[8], *t = memcpy(t_, &vMaxH, sizeof(t_));
+        int32_t m_[8], *m = memcpy(m_, &vMaxM, sizeof(m_));
+        int32_t s_[8], *s = memcpy(s_, &vMaxS, sizeof(s_));
+        int32_t l_[8], *l = memcpy(l_, &vMaxL, sizeof(l_));
+        int32_t i_[8], *i = memcpy(i_, &vEndI, sizeof(i_));
+        int32_t j_[8], *j = memcpy(j_, &vEndJ, sizeof(j_));
         int32_t k;
         for (k=0; k<N; ++k, ++t, ++m, ++s, ++l, ++i, ++j) {
             if (*t > score) {

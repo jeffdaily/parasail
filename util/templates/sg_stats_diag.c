@@ -8,6 +8,7 @@
 #include "config.h"
 
 #include <stdlib.h>
+#include <string.h>
 
 %(HEADER)s
 
@@ -525,20 +526,20 @@ parasail_result_t* FNAME(
         %(INT)s last_valm = NEG_LIMIT;
         %(INT)s last_vals = NEG_LIMIT;
         %(INT)s last_vall = NEG_LIMIT;
-        %(INT)s *rh = (%(INT)s*)&vMaxHRow;
-        %(INT)s *rm = (%(INT)s*)&vMaxMRow;
-        %(INT)s *rs = (%(INT)s*)&vMaxSRow;
-        %(INT)s *rl = (%(INT)s*)&vMaxLRow;
-        %(INT)s *ch = (%(INT)s*)&vMaxHCol;
-        %(INT)s *cm = (%(INT)s*)&vMaxMCol;
-        %(INT)s *cs = (%(INT)s*)&vMaxSCol;
-        %(INT)s *cl = (%(INT)s*)&vMaxLCol;
-        %(INT)s *lh = (%(INT)s*)&vLastValH;
-        %(INT)s *lm = (%(INT)s*)&vLastValM;
-        %(INT)s *ls = (%(INT)s*)&vLastValS;
-        %(INT)s *ll = (%(INT)s*)&vLastValL;
-        %(INT)s *i = (%(INT)s*)&vEndI;
-        %(INT)s *j = (%(INT)s*)&vEndJ;
+        %(INT)s rh_[%(LANES)s], *rh = memcpy(rh_, &vMaxHRow, sizeof(rh_));
+        %(INT)s rm_[%(LANES)s], *rm = memcpy(rm_, &vMaxMRow, sizeof(rm_));
+        %(INT)s rs_[%(LANES)s], *rs = memcpy(rs_, &vMaxSRow, sizeof(rs_));
+        %(INT)s rl_[%(LANES)s], *rl = memcpy(rl_, &vMaxLRow, sizeof(rl_));
+        %(INT)s ch_[%(LANES)s], *ch = memcpy(ch_, &vMaxHCol, sizeof(ch_));
+        %(INT)s cm_[%(LANES)s], *cm = memcpy(cm_, &vMaxMCol, sizeof(cm_));
+        %(INT)s cs_[%(LANES)s], *cs = memcpy(cs_, &vMaxSCol, sizeof(cs_));
+        %(INT)s cl_[%(LANES)s], *cl = memcpy(cl_, &vMaxLCol, sizeof(cl_));
+        %(INT)s lh_[%(LANES)s], *lh = memcpy(lh_, &vLastValH, sizeof(lh_));
+        %(INT)s lm_[%(LANES)s], *lm = memcpy(lm_, &vLastValM, sizeof(lm_));
+        %(INT)s ls_[%(LANES)s], *ls = memcpy(ls_, &vLastValS, sizeof(ls_));
+        %(INT)s ll_[%(LANES)s], *ll = memcpy(ll_, &vLastValL, sizeof(ll_));
+        %(INT)s i_[%(LANES)s], *i = memcpy(i_, &vEndI, sizeof(i_));
+        %(INT)s j_[%(LANES)s], *j = memcpy(j_, &vEndJ, sizeof(j_));
         %(INDEX)s k;
         for (k=0; k<N; ++k, ++rh, ++rm, ++rs, ++rl, ++ch, ++cm, ++cs, ++cl, ++lh, ++lm, ++ls, ++ll, ++i, ++j) {
             if (*ch > max_colh || (*ch == max_colh && *i < end_query)) {

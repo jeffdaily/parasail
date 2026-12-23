@@ -401,6 +401,8 @@ parasail_result_t* PNAME(
             _mm256_store_si256(pvHLStore + i, vHL);
 
             vSaturationCheckMin = _mm256_min_epi32(vSaturationCheckMin, vH);
+            vSaturationCheckMin = _mm256_min_epi32(vSaturationCheckMin, vE);
+            vSaturationCheckMin = _mm256_min_epi32(vSaturationCheckMin, vF);
             vSaturationCheckMax = _mm256_max_epi32(vSaturationCheckMax, vH);
             vSaturationCheckMax = _mm256_max_epi32(vSaturationCheckMax, vHM);
             vSaturationCheckMax = _mm256_max_epi32(vSaturationCheckMax, vHS);

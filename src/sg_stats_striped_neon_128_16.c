@@ -398,6 +398,8 @@ parasail_result_t* PNAME(
             simde_mm_store_si128(pvHLStore + i, vHL);
 
             vSaturationCheckMin = simde_mm_min_epi16(vSaturationCheckMin, vH);
+            vSaturationCheckMin = simde_mm_min_epi16(vSaturationCheckMin, vE);
+            vSaturationCheckMin = simde_mm_min_epi16(vSaturationCheckMin, vF);
             vSaturationCheckMax = simde_mm_max_epi16(vSaturationCheckMax, vH);
             vSaturationCheckMax = simde_mm_max_epi16(vSaturationCheckMax, vHM);
             vSaturationCheckMax = simde_mm_max_epi16(vSaturationCheckMax, vHS);

@@ -345,6 +345,8 @@ parasail_result_t* PNAME(
             %(VSTORE)s(pvHLStore + i, vHL);
 
             vSaturationCheckMin = %(VMIN)s(vSaturationCheckMin, vH);
+            vSaturationCheckMin = %(VMIN)s(vSaturationCheckMin, vE);
+            vSaturationCheckMin = %(VMIN)s(vSaturationCheckMin, vF);
             vSaturationCheckMax = %(VMAX)s(vSaturationCheckMax, vH);
             vSaturationCheckMax = %(VMAX)s(vSaturationCheckMax, vHM);
             vSaturationCheckMax = %(VMAX)s(vSaturationCheckMax, vHS);

@@ -376,7 +376,12 @@ parasail_result_t* PNAME(
             vF = _mm256_slli_si256_rpl(vF, 1);
             vF = _mm256_insert_epi8_rpl(vF, tmp2, 0);
             for (i=0; i<segLen; ++i) {
+                __m256i vHO;
                 vH = _mm256_load_si256(pvHStore + i);
+                /* Compare F with a gap opened from H as it was before F raised
+                 * it.  Once H == F the two tie if open == gap, and the loop
+                 * would end before F has propagated. */
+                vHO = _mm256_subs_epi8(vH, vGapO);
                 vH = _mm256_max_epi8(vH,vF);
                 _mm256_store_si256(pvHStore + i, vH);
                 vSaturationCheckMin = _mm256_min_epi8(vSaturationCheckMin, vH);
@@ -384,10 +389,9 @@ parasail_result_t* PNAME(
 #ifdef PARASAIL_TABLE
                 arr_store_si256(result->tables->score_table, vH, i, segLen, j, s2Len);
 #endif
-                vH = _mm256_subs_epi8(vH, vGapO);
                 vF = _mm256_subs_epi8(vF, vGapE);
-                if (! _mm256_movemask_epi8(_mm256_cmpgt_epi8(vF, vH))) goto end;
-                /*vF = _mm256_max_epi8(vF, vH);*/
+                if (! _mm256_movemask_epi8(_mm256_cmpgt_epi8(vF, vHO))) goto end;
+                /*vF = _mm256_max_epi8(vF, vHO);*/
             }
         }
 end:

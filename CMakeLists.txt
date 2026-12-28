@@ -1129,6 +1129,7 @@ ENABLE_TESTING()
 ADD_TEST( NAME test_isa COMMAND test_isa )
 ADD_TEST( NAME test_basic COMMAND test_basic )
 ADD_TEST( NAME test_verify COMMAND test_verify -f ${CMAKE_SOURCE_DIR}/data/test_small_2.fasta )
+ADD_TEST( NAME test_verify_linear_gap COMMAND test_verify -E -s -o 1 -e 1 -f ${CMAKE_SOURCE_DIR}/data/test_small_2.fasta )
 
 SET( CPACK_PACKAGE_VERSION_MAJOR ${MAJOR} )
 SET( CPACK_PACKAGE_VERSION_MINOR ${MINOR} )

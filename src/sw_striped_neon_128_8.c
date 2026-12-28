@@ -299,17 +299,21 @@ parasail_result_t* PNAME(
             vF = simde_mm_slli_si128(vF, 1);
             vF = simde_mm_blendv_epi8(vF, vBias, insert_mask);
             for (i=0; i<segLen; ++i) {
+                simde__m128i vHO;
                 vH = simde_mm_load_si128(pvHStore + i);
+                /* Compare F with a gap opened from H as it was before F raised
+                 * it.  Once H == F the two tie if open == gap, and the loop
+                 * would end before F has propagated. */
+                vHO = simde_mm_subs_epi8(vH, vGapO);
                 vH = simde_mm_max_epi8(vH,vF);
                 simde_mm_store_si128(pvHStore + i, vH);
 #ifdef PARASAIL_TABLE
                 arr_store_si128(result->tables->score_table, vH, i, segLen, j, s2Len, bias);
 #endif
                 vMaxH = simde_mm_max_epi8(vH, vMaxH);
-                vH = simde_mm_subs_epi8(vH, vGapO);
                 vF = simde_mm_subs_epi8(vF, vGapE);
-                if (! simde_mm_movemask_epi8(simde_mm_cmpgt_epi8(vF, vH))) goto end;
-                /*vF = simde_mm_max_epi8(vF, vH);*/
+                if (! simde_mm_movemask_epi8(simde_mm_cmpgt_epi8(vF, vHO))) goto end;
+                /*vF = simde_mm_max_epi8(vF, vHO);*/
             }
         }
 end:

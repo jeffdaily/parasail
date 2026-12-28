@@ -307,7 +307,12 @@ parasail_result_t* PNAME(
             vF = _mm_slli_si128(vF, 2);
             vF = _mm_insert_epi16(vF, tmp2, 0);
             for (i=0; i<segLen; ++i) {
+                __m128i vHO;
                 vH = _mm_load_si128(pvHStore + i);
+                /* Compare F with a gap opened from H as it was before F raised
+                 * it.  Once H == F the two tie if open == gap, and the loop
+                 * would end before F has propagated. */
+                vHO = _mm_subs_epi16(vH, vGapO);
                 vH = _mm_max_epi16(vH,vF);
                 _mm_store_si128(pvHStore + i, vH);
                 vSaturationCheckMin = _mm_min_epi16(vSaturationCheckMin, vH);
@@ -315,10 +320,9 @@ parasail_result_t* PNAME(
 #ifdef PARASAIL_TABLE
                 arr_store_si128(result->tables->score_table, vH, i, segLen, j, s2Len);
 #endif
-                vH = _mm_subs_epi16(vH, vGapO);
                 vF = _mm_subs_epi16(vF, vGapE);
-                if (! _mm_movemask_epi8(_mm_cmpgt_epi16(vF, vH))) goto end;
-                /*vF = _mm_max_epi16(vF, vH);*/
+                if (! _mm_movemask_epi8(_mm_cmpgt_epi16(vF, vHO))) goto end;
+                /*vF = _mm_max_epi16(vF, vHO);*/
             }
         }
 end:

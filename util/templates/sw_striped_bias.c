@@ -269,17 +269,21 @@ parasail_result_t* PNAME(
             vF = %(VSHIFT)s(vF, %(BYTES)s);
             vF = %(VBLEND)s(vF, vBias, insert_mask);
             for (i=0; i<segLen; ++i) {
+                %(VTYPE)s vHO;
                 vH = %(VLOAD)s(pvHStore + i);
+                /* Compare F with a gap opened from H as it was before F raised
+                 * it.  Once H == F the two tie if open == gap, and the loop
+                 * would end before F has propagated. */
+                vHO = %(VSUB)s(vH, vGapO);
                 vH = %(VMAX)s(vH,vF);
                 %(VSTORE)s(pvHStore + i, vH);
 #ifdef PARASAIL_TABLE
                 arr_store_si%(BITS)s(result->tables->score_table, vH, i, segLen, j, s2Len, bias);
 #endif
                 vMaxH = %(VMAX)s(vH, vMaxH);
-                vH = %(VSUB)s(vH, vGapO);
                 vF = %(VSUB)s(vF, vGapE);
-                if (! %(VMOVEMASK)s(%(VCMPGT)s(vF, vH))) goto end;
-                /*vF = %(VMAX)s(vF, vH);*/
+                if (! %(VMOVEMASK)s(%(VCMPGT)s(vF, vHO))) goto end;
+                /*vF = %(VMAX)s(vF, vHO);*/
             }
         }
 end:

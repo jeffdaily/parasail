@@ -8,6 +8,7 @@
 #include "config.h"
 
 #include <stdlib.h>
+#include <string.h>
 
 #if defined(_MSC_VER)
 #include <intrin.h>
@@ -576,20 +577,20 @@ parasail_result_t* FNAME(
         int32_t last_valm = NEG_LIMIT;
         int32_t last_vals = NEG_LIMIT;
         int32_t last_vall = NEG_LIMIT;
-        int32_t *rh = (int32_t*)&vMaxHRow;
-        int32_t *rm = (int32_t*)&vMaxMRow;
-        int32_t *rs = (int32_t*)&vMaxSRow;
-        int32_t *rl = (int32_t*)&vMaxLRow;
-        int32_t *ch = (int32_t*)&vMaxHCol;
-        int32_t *cm = (int32_t*)&vMaxMCol;
-        int32_t *cs = (int32_t*)&vMaxSCol;
-        int32_t *cl = (int32_t*)&vMaxLCol;
-        int32_t *lh = (int32_t*)&vLastValH;
-        int32_t *lm = (int32_t*)&vLastValM;
-        int32_t *ls = (int32_t*)&vLastValS;
-        int32_t *ll = (int32_t*)&vLastValL;
-        int32_t *i = (int32_t*)&vEndI;
-        int32_t *j = (int32_t*)&vEndJ;
+        int32_t rh_[4], *rh = memcpy(rh_, &vMaxHRow, sizeof(rh_));
+        int32_t rm_[4], *rm = memcpy(rm_, &vMaxMRow, sizeof(rm_));
+        int32_t rs_[4], *rs = memcpy(rs_, &vMaxSRow, sizeof(rs_));
+        int32_t rl_[4], *rl = memcpy(rl_, &vMaxLRow, sizeof(rl_));
+        int32_t ch_[4], *ch = memcpy(ch_, &vMaxHCol, sizeof(ch_));
+        int32_t cm_[4], *cm = memcpy(cm_, &vMaxMCol, sizeof(cm_));
+        int32_t cs_[4], *cs = memcpy(cs_, &vMaxSCol, sizeof(cs_));
+        int32_t cl_[4], *cl = memcpy(cl_, &vMaxLCol, sizeof(cl_));
+        int32_t lh_[4], *lh = memcpy(lh_, &vLastValH, sizeof(lh_));
+        int32_t lm_[4], *lm = memcpy(lm_, &vLastValM, sizeof(lm_));
+        int32_t ls_[4], *ls = memcpy(ls_, &vLastValS, sizeof(ls_));
+        int32_t ll_[4], *ll = memcpy(ll_, &vLastValL, sizeof(ll_));
+        int32_t i_[4], *i = memcpy(i_, &vEndI, sizeof(i_));
+        int32_t j_[4], *j = memcpy(j_, &vEndJ, sizeof(j_));
         int32_t k;
         for (k=0; k<N; ++k, ++rh, ++rm, ++rs, ++rl, ++ch, ++cm, ++cs, ++cl, ++lh, ++lm, ++ls, ++ll, ++i, ++j) {
             if (*ch > max_colh || (*ch == max_colh && *i < end_query)) {

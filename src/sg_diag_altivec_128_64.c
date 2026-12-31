@@ -8,6 +8,7 @@
 #include "config.h"
 
 #include <stdlib.h>
+#include <string.h>
 
 
 
@@ -355,11 +356,11 @@ parasail_result_t* FNAME(
         int64_t max_row = NEG_LIMIT;
         int64_t max_col = NEG_LIMIT;
         int64_t last_val = NEG_LIMIT;
-        int64_t *s = (int64_t*)&vMaxHRow;
-        int64_t *t = (int64_t*)&vMaxHCol;
-        int64_t *u = (int64_t*)&vLastVal;
-        int64_t *i = (int64_t*)&vEndI;
-        int64_t *j = (int64_t*)&vEndJ;
+        int64_t s_[2], *s = memcpy(s_, &vMaxHRow, sizeof(s_));
+        int64_t t_[2], *t = memcpy(t_, &vMaxHCol, sizeof(t_));
+        int64_t u_[2], *u = memcpy(u_, &vLastVal, sizeof(u_));
+        int64_t i_[2], *i = memcpy(i_, &vEndI, sizeof(i_));
+        int64_t j_[2], *j = memcpy(j_, &vEndJ, sizeof(j_));
         int32_t k;
         for (k=0; k<N; ++k, ++s, ++t, ++u, ++i, ++j) {
             if (*t > max_col || (*t == max_col && *i < end_query)) {

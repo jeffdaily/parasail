@@ -8,6 +8,7 @@
 #include "config.h"
 
 #include <stdlib.h>
+#include <string.h>
 
 #include <immintrin.h>
 
@@ -752,20 +753,20 @@ parasail_result_t* FNAME(
         int16_t last_valm = NEG_LIMIT;
         int16_t last_vals = NEG_LIMIT;
         int16_t last_vall = NEG_LIMIT;
-        int16_t *rh = (int16_t*)&vMaxHRow;
-        int16_t *rm = (int16_t*)&vMaxMRow;
-        int16_t *rs = (int16_t*)&vMaxSRow;
-        int16_t *rl = (int16_t*)&vMaxLRow;
-        int16_t *ch = (int16_t*)&vMaxHCol;
-        int16_t *cm = (int16_t*)&vMaxMCol;
-        int16_t *cs = (int16_t*)&vMaxSCol;
-        int16_t *cl = (int16_t*)&vMaxLCol;
-        int16_t *lh = (int16_t*)&vLastValH;
-        int16_t *lm = (int16_t*)&vLastValM;
-        int16_t *ls = (int16_t*)&vLastValS;
-        int16_t *ll = (int16_t*)&vLastValL;
-        int16_t *i = (int16_t*)&vEndI;
-        int16_t *j = (int16_t*)&vEndJ;
+        int16_t rh_[16], *rh = memcpy(rh_, &vMaxHRow, sizeof(rh_));
+        int16_t rm_[16], *rm = memcpy(rm_, &vMaxMRow, sizeof(rm_));
+        int16_t rs_[16], *rs = memcpy(rs_, &vMaxSRow, sizeof(rs_));
+        int16_t rl_[16], *rl = memcpy(rl_, &vMaxLRow, sizeof(rl_));
+        int16_t ch_[16], *ch = memcpy(ch_, &vMaxHCol, sizeof(ch_));
+        int16_t cm_[16], *cm = memcpy(cm_, &vMaxMCol, sizeof(cm_));
+        int16_t cs_[16], *cs = memcpy(cs_, &vMaxSCol, sizeof(cs_));
+        int16_t cl_[16], *cl = memcpy(cl_, &vMaxLCol, sizeof(cl_));
+        int16_t lh_[16], *lh = memcpy(lh_, &vLastValH, sizeof(lh_));
+        int16_t lm_[16], *lm = memcpy(lm_, &vLastValM, sizeof(lm_));
+        int16_t ls_[16], *ls = memcpy(ls_, &vLastValS, sizeof(ls_));
+        int16_t ll_[16], *ll = memcpy(ll_, &vLastValL, sizeof(ll_));
+        int16_t i_[16], *i = memcpy(i_, &vEndI, sizeof(i_));
+        int16_t j_[16], *j = memcpy(j_, &vEndJ, sizeof(j_));
         int32_t k;
         for (k=0; k<N; ++k, ++rh, ++rm, ++rs, ++rl, ++ch, ++cm, ++cs, ++cl, ++lh, ++lm, ++ls, ++ll, ++i, ++j) {
             if (*ch > max_colh || (*ch == max_colh && *i < end_query)) {

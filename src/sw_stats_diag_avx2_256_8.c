@@ -8,6 +8,7 @@
 #include "config.h"
 
 #include <stdlib.h>
+#include <string.h>
 
 #include <immintrin.h>
 
@@ -916,14 +917,14 @@ parasail_result_t* FNAME(
 
     /* alignment ending position */
     {
-        int8_t *t = (int8_t*)&vMaxH;
-        int8_t *m = (int8_t*)&vMaxM;
-        int8_t *s = (int8_t*)&vMaxS;
-        int8_t *l = (int8_t*)&vMaxL;
-        int16_t *ilo = (int16_t*)&vEndILo;
-        int16_t *jlo = (int16_t*)&vEndJLo;
-        int16_t *ihi = (int16_t*)&vEndIHi;
-        int16_t *jhi = (int16_t*)&vEndJHi;
+        int8_t t_[32], *t = memcpy(t_, &vMaxH, sizeof(t_));
+        int8_t m_[32], *m = memcpy(m_, &vMaxM, sizeof(m_));
+        int8_t s_[32], *s = memcpy(s_, &vMaxS, sizeof(s_));
+        int8_t l_[32], *l = memcpy(l_, &vMaxL, sizeof(l_));
+        int16_t ilo_[32/2], *ilo = memcpy(ilo_, &vEndILo, sizeof(ilo_));
+        int16_t jlo_[32/2], *jlo = memcpy(jlo_, &vEndJLo, sizeof(jlo_));
+        int16_t ihi_[32/2], *ihi = memcpy(ihi_, &vEndIHi, sizeof(ihi_));
+        int16_t jhi_[32/2], *jhi = memcpy(jhi_, &vEndJHi, sizeof(jhi_));
         int32_t k;
         for (k=0; k<N/2; ++k, ++t, ++m, ++s, ++l, ++ilo, ++jlo) {
             if (*t > score) {

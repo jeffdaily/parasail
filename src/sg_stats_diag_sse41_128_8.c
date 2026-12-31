@@ -8,6 +8,7 @@
 #include "config.h"
 
 #include <stdlib.h>
+#include <string.h>
 
 #if defined(_MSC_VER)
 #include <intrin.h>
@@ -732,20 +733,20 @@ parasail_result_t* FNAME(
         int8_t last_valm = NEG_LIMIT;
         int8_t last_vals = NEG_LIMIT;
         int8_t last_vall = NEG_LIMIT;
-        int8_t *rh = (int8_t*)&vMaxHRow;
-        int8_t *rm = (int8_t*)&vMaxMRow;
-        int8_t *rs = (int8_t*)&vMaxSRow;
-        int8_t *rl = (int8_t*)&vMaxLRow;
-        int8_t *ch = (int8_t*)&vMaxHCol;
-        int8_t *cm = (int8_t*)&vMaxMCol;
-        int8_t *cs = (int8_t*)&vMaxSCol;
-        int8_t *cl = (int8_t*)&vMaxLCol;
-        int8_t *lh = (int8_t*)&vLastValH;
-        int8_t *lm = (int8_t*)&vLastValM;
-        int8_t *ls = (int8_t*)&vLastValS;
-        int8_t *ll = (int8_t*)&vLastValL;
-        int8_t *i = (int8_t*)&vEndI;
-        int8_t *j = (int8_t*)&vEndJ;
+        int8_t rh_[16], *rh = memcpy(rh_, &vMaxHRow, sizeof(rh_));
+        int8_t rm_[16], *rm = memcpy(rm_, &vMaxMRow, sizeof(rm_));
+        int8_t rs_[16], *rs = memcpy(rs_, &vMaxSRow, sizeof(rs_));
+        int8_t rl_[16], *rl = memcpy(rl_, &vMaxLRow, sizeof(rl_));
+        int8_t ch_[16], *ch = memcpy(ch_, &vMaxHCol, sizeof(ch_));
+        int8_t cm_[16], *cm = memcpy(cm_, &vMaxMCol, sizeof(cm_));
+        int8_t cs_[16], *cs = memcpy(cs_, &vMaxSCol, sizeof(cs_));
+        int8_t cl_[16], *cl = memcpy(cl_, &vMaxLCol, sizeof(cl_));
+        int8_t lh_[16], *lh = memcpy(lh_, &vLastValH, sizeof(lh_));
+        int8_t lm_[16], *lm = memcpy(lm_, &vLastValM, sizeof(lm_));
+        int8_t ls_[16], *ls = memcpy(ls_, &vLastValS, sizeof(ls_));
+        int8_t ll_[16], *ll = memcpy(ll_, &vLastValL, sizeof(ll_));
+        int8_t i_[16], *i = memcpy(i_, &vEndI, sizeof(i_));
+        int8_t j_[16], *j = memcpy(j_, &vEndJ, sizeof(j_));
         int32_t k;
         for (k=0; k<N; ++k, ++rh, ++rm, ++rs, ++rl, ++ch, ++cm, ++cs, ++cl, ++lh, ++lm, ++ls, ++ll, ++i, ++j) {
             if (*ch > max_colh || (*ch == max_colh && *i < end_query)) {

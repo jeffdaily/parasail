@@ -8,6 +8,7 @@
 #include "config.h"
 
 #include <stdlib.h>
+#include <string.h>
 
 %(HEADER)s
 
@@ -492,14 +493,14 @@ parasail_result_t* FNAME(
 
     /* alignment ending position */
     {
-        %(INT)s *t = (%(INT)s*)&vMaxH;
-        %(INT)s *m = (%(INT)s*)&vMaxM;
-        %(INT)s *s = (%(INT)s*)&vMaxS;
-        %(INT)s *l = (%(INT)s*)&vMaxL;
-        int16_t *ilo = (int16_t*)&vEndILo;
-        int16_t *jlo = (int16_t*)&vEndJLo;
-        int16_t *ihi = (int16_t*)&vEndIHi;
-        int16_t *jhi = (int16_t*)&vEndJHi;
+        %(INT)s t_[%(LANES)s], *t = memcpy(t_, &vMaxH, sizeof(t_));
+        %(INT)s m_[%(LANES)s], *m = memcpy(m_, &vMaxM, sizeof(m_));
+        %(INT)s s_[%(LANES)s], *s = memcpy(s_, &vMaxS, sizeof(s_));
+        %(INT)s l_[%(LANES)s], *l = memcpy(l_, &vMaxL, sizeof(l_));
+        int16_t ilo_[%(LANES)s/2], *ilo = memcpy(ilo_, &vEndILo, sizeof(ilo_));
+        int16_t jlo_[%(LANES)s/2], *jlo = memcpy(jlo_, &vEndJLo, sizeof(jlo_));
+        int16_t ihi_[%(LANES)s/2], *ihi = memcpy(ihi_, &vEndIHi, sizeof(ihi_));
+        int16_t jhi_[%(LANES)s/2], *jhi = memcpy(jhi_, &vEndJHi, sizeof(jhi_));
         %(INDEX)s k;
         for (k=0; k<N/2; ++k, ++t, ++m, ++s, ++l, ++ilo, ++jlo) {
             if (*t > score) {

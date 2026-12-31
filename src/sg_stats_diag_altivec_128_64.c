@@ -8,6 +8,7 @@
 #include "config.h"
 
 #include <stdlib.h>
+#include <string.h>
 
 
 
@@ -545,20 +546,20 @@ parasail_result_t* FNAME(
         int64_t last_valm = NEG_LIMIT;
         int64_t last_vals = NEG_LIMIT;
         int64_t last_vall = NEG_LIMIT;
-        int64_t *rh = (int64_t*)&vMaxHRow;
-        int64_t *rm = (int64_t*)&vMaxMRow;
-        int64_t *rs = (int64_t*)&vMaxSRow;
-        int64_t *rl = (int64_t*)&vMaxLRow;
-        int64_t *ch = (int64_t*)&vMaxHCol;
-        int64_t *cm = (int64_t*)&vMaxMCol;
-        int64_t *cs = (int64_t*)&vMaxSCol;
-        int64_t *cl = (int64_t*)&vMaxLCol;
-        int64_t *lh = (int64_t*)&vLastValH;
-        int64_t *lm = (int64_t*)&vLastValM;
-        int64_t *ls = (int64_t*)&vLastValS;
-        int64_t *ll = (int64_t*)&vLastValL;
-        int64_t *i = (int64_t*)&vEndI;
-        int64_t *j = (int64_t*)&vEndJ;
+        int64_t rh_[2], *rh = memcpy(rh_, &vMaxHRow, sizeof(rh_));
+        int64_t rm_[2], *rm = memcpy(rm_, &vMaxMRow, sizeof(rm_));
+        int64_t rs_[2], *rs = memcpy(rs_, &vMaxSRow, sizeof(rs_));
+        int64_t rl_[2], *rl = memcpy(rl_, &vMaxLRow, sizeof(rl_));
+        int64_t ch_[2], *ch = memcpy(ch_, &vMaxHCol, sizeof(ch_));
+        int64_t cm_[2], *cm = memcpy(cm_, &vMaxMCol, sizeof(cm_));
+        int64_t cs_[2], *cs = memcpy(cs_, &vMaxSCol, sizeof(cs_));
+        int64_t cl_[2], *cl = memcpy(cl_, &vMaxLCol, sizeof(cl_));
+        int64_t lh_[2], *lh = memcpy(lh_, &vLastValH, sizeof(lh_));
+        int64_t lm_[2], *lm = memcpy(lm_, &vLastValM, sizeof(lm_));
+        int64_t ls_[2], *ls = memcpy(ls_, &vLastValS, sizeof(ls_));
+        int64_t ll_[2], *ll = memcpy(ll_, &vLastValL, sizeof(ll_));
+        int64_t i_[2], *i = memcpy(i_, &vEndI, sizeof(i_));
+        int64_t j_[2], *j = memcpy(j_, &vEndJ, sizeof(j_));
         int32_t k;
         for (k=0; k<N; ++k, ++rh, ++rm, ++rs, ++rl, ++ch, ++cm, ++cs, ++cl, ++lh, ++lm, ++ls, ++ll, ++i, ++j) {
             if (*ch > max_colh || (*ch == max_colh && *i < end_query)) {
